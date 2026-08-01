@@ -159,12 +159,15 @@
             kiraKWatt();
             calculateTariff();
             localStorage.setItem('bacaanTerdahulu', document.getElementById('bacaanTerdahulu').value);
+            localStorage.setItem('bacaanSemasa', document.getElementById('bacaanSemasa').value);
         });
 
         document.getElementById('bacaanSemasa').addEventListener('input', function () {
             kiraKWatt();
             calculateTariff();
             localStorage.setItem('bacaanSemasa', document.getElementById('bacaanSemasa').value);
+            localStorage.setItem('bacaanTerdahulu', document.getElementById('bacaanTerdahulu').value);
+
         });
 
 
