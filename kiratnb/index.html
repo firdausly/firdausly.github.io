@@ -30,7 +30,8 @@
     <script src="https://unpkg.com/gridjs/dist/gridjs.umd.js" type="text/javascript"></script>
     <script src='https://cdn.jsdelivr.net/npm/big.js@7.0.1/big.min.js'></script>
     <script>
-
+        document.getElementById('bacaanTerdahulu').value = localStorage.getItem('bacaanTerdahulu') || '';
+        document.getElementById('bacaanSemasa').value = localStorage.getItem('bacaanSemasa') || '';
 
         let cajTenaga = new Big(0);
         let kadarCajTenaga = new Big(0);
@@ -157,11 +158,13 @@
         document.getElementById('bacaanTerdahulu').addEventListener('input', function () {
             kiraKWatt();
             calculateTariff();
+            localStorage.setItem('bacaanTerdahulu', document.getElementById('bacaanTerdahulu').value);
         });
 
         document.getElementById('bacaanSemasa').addEventListener('input', function () {
             kiraKWatt();
             calculateTariff();
+            localStorage.setItem('bacaanSemasa', document.getElementById('bacaanSemasa').value);
         });
 
 
@@ -169,6 +172,12 @@
             calculateTariff();   // Calls your function
         });
 
+
+
+        if (document.getElementById('bacaanTerdahulu').value && document.getElementById('bacaanSemasa').value) {
+            kiraKWatt();
+            calculateTariff();
+        }
 
     </script>
 
