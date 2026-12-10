@@ -80,7 +80,7 @@
                 return rate;
             }
 
-            cajPeruncitan = usage > 600 ? new Big(10) : new Big(0);
+            cajPeruncitan = usage > 800 ? new Big(10) : new Big(0);
             kadarCajTenaga = usage <= 1500 ? cajTenagaBawah1500 : cajTenagaAtas1500;
             cajTenaga = kadarCajTenaga.times(usage);
             cajKapasiti = kadarCajKapasiti.times(usage);
@@ -96,7 +96,7 @@
             totalCajTanpaCukai = cajTenagaRounded.plus(cajKapasitiRounded).plus(cajRangkaianRounded).plus(cajPeruncitan).minus(diskaunInsentifCekapTenagaRounded);
 
             cajKwttb = usage > 300 ? totalCajTanpaCukai.times(cajKwttb) : new Big(0);
-            cajPerkhidmatan = usage > 600 ? totalCajTanpaCukai.times(cajPerkhidmatan) : new Big(0);
+            cajPerkhidmatan = usage > 800 ? totalCajTanpaCukai.times(cajPerkhidmatan) : new Big(0);
 
             totalCaj = totalCajTanpaCukai.plus(cajKwttb.round(2, Big.roundHalfUp)).plus(cajPerkhidmatan.round(2, Big.roundHalfUp));
 
